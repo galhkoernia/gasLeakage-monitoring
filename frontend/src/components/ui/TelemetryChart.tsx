@@ -56,7 +56,11 @@ export function TelemetryChart({
   }, []);
 
   useEffect(() => {
-    if (!chart.current || !points.length) return;
+    if (!chart.current) return;
+    if (!points.length) {
+      chart.current.clear();
+      return;
+    }
     const first = points[0].t;
     const last = points[points.length - 1].t;
     const peak = Math.max(danger * 1.3, ...points.map((p) => p.value));

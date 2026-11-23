@@ -15,7 +15,7 @@ type ApiDevice = {
 type ApiTelemetry = {
   device_id: string;
   sensor: string;
-  value: number;
+  value: number | string | null;
   gas_status?: 0 | 1 | null;
   timestamp: string;
 };
@@ -40,12 +40,15 @@ function normalizeDevice(device: ApiDevice): Device {
   };
 }
 
-function normalizeTelemetry(item: ApiTelemetry): TelemetryPoint {
-  return {
-    t: Date.parse(item.timestamp),
-    value: item.value,
-    gasStatus: item.gas_status ?? undefined,
-  };
+function normalizeTelemetry(item: ApiTelemetry): TelemetryPoint | undefined {
+  const t = Date.parse(item.timestamp);
+  const value = typeof item.value === "number" ? item.value :
+    typeof item.value === "string" && item.value.trim() ? Number(item.value) : NaN;
+  if (!Number.isFinite(t) || !Number.isFinite(value)) {
+    console.warn("Skipping malformed telemetry point", item);
+    return undefined;
+  }
+  return { t, value, gasStatus: item.gas_status ?? undefined };
 }
 
 /** GET /api/v1/devices */
@@ -83,8 +86,8 @@ export async function fetchTelemetry(
   const cutoff = Date.now() - rangeMs[range];
   return response.data
     .map(normalizeTelemetry)
-    .filter((point) => point.t >= cutoff)
-    .reverse();
+    .filter((point): point is TelemetryPoint => point !== undefined && point.t >= cutoff)
+    .sort((a, b) => a.t - b.t);
 }
 
 /** Download the accumulated backend telemetry CSV. */

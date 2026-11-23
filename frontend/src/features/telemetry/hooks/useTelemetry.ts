@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { fetchTelemetry } from "../../../lib/api";
 import type { GasReading, RangeKey } from "../../../types";
 import { REFETCH_MS } from "../../../utils/constants";
-import { resolveStatus } from "../../../utils/status";
+import { resolveTelemetryStatus } from "../../../utils/status";
 import { useSettings } from "../../../lib/settings";
 import { useDevice } from "../../devices/hooks/useDevices";
 
@@ -14,27 +14,22 @@ export const useTelemetry = (deviceId: string, range: RangeKey) =>
   });
 
 /** Latest reading, status and 5-minute change for one device. */
-export function useGasStatus(deviceId: string) {
+export function useGasStatus(deviceId: string, range: RangeKey = "5m") {
   const { settings } = useSettings();
   const device = useDevice(deviceId);
-  const telemetry = useTelemetry(deviceId, "5m");
+  const telemetry = useTelemetry(deviceId, range);
   const points = telemetry.data ?? [];
   const online = device.data?.online ?? false;
 
   let reading: GasReading | undefined;
-  if (points.length && device.data) {
+  if (points.length) {
     const first = points[0].value;
     const last = points[points.length - 1];
     reading = {
       value: last.value,
-      status:
-        last.gasStatus === 1
-          ? "DANGER"
-          : last.gasStatus === 0
-            ? "NORMAL"
-            : resolveStatus(last.value, settings, online),
+      status: resolveTelemetryStatus(last, settings, online),
       deltaPct: first ? ((last.value - first) / first) * 100 : 0,
-      updatedAt: telemetry.dataUpdatedAt,
+      updatedAt: last.t,
     };
   }
   return {

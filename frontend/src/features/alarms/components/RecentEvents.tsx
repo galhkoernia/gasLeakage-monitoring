@@ -3,7 +3,10 @@ import { Link } from "react-router-dom";
 import { Card, SectionHeader } from "../../../components/ui/Card";
 import { EventTable } from "../../../components/ui/EventTable";
 import { StateBoundary } from "../../../components/ui/States";
-import { useAlarmEvents } from "../hooks/useAlarmEvents";
+import { useTelemetry } from "../../telemetry/hooks/useTelemetry";
+import { useSettings } from "../../../lib/settings";
+import { resolveTelemetryStatus } from "../../../utils/status";
+import type { AlarmEvent, RangeKey } from "../../../types";
 
 export function RecentEvents({
   deviceId,
@@ -14,7 +17,22 @@ export function RecentEvents({
   limit?: number;
   className?: string;
 }) {
-  const q = useAlarmEvents(deviceId);
+  const range: RangeKey = "1h";
+  const q = useTelemetry(deviceId, range);
+  const { settings } = useSettings();
+  const readings = q.data ?? [];
+  const events: AlarmEvent[] = readings.slice(1).flatMap((point, index) => {
+    const previous = readings[index];
+    const previousStatus = resolveTelemetryStatus(previous, settings);
+    const status = resolveTelemetryStatus(point, settings);
+    if (status === previousStatus) return [];
+    const event = status === "NORMAL"
+      ? "Gas level recovered"
+      : status === "DANGER"
+        ? "Gas level above danger threshold"
+        : "Gas level high";
+    return [{ id: `${point.t}-${index}`, time: point.t, deviceId, event, value: point.value, status }];
+  }).reverse();
   return (
     <Card className={className}>
       <SectionHeader
@@ -31,11 +49,13 @@ export function RecentEvents({
       <StateBoundary
         isLoading={q.isLoading}
         isError={q.isError}
-        isEmpty={!q.data?.length}
-        emptyMessage="No events recorded."
+        isEmpty={!events.length}
+        loadingMessage="Loading telemetry..."
+        errorMessage="Failed to load telemetry"
+        emptyMessage="No telemetry events recorded."
         onRetry={() => void q.refetch()}
       >
-        <EventTable events={(q.data ?? []).slice(0, limit)} />
+        <EventTable events={events.slice(0, limit)} />
       </StateBoundary>
     </Card>
   );

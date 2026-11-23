@@ -13,11 +13,13 @@ import { fmtAgo, fmtNumber } from "../../../utils/format";
 import { STATUS_META } from "../../../utils/status";
 import { useClock } from "../../../utils/useClock";
 import { useGasStatus } from "../../telemetry/hooks/useTelemetry";
+import type { RangeKey } from "../../../types";
 
 type Props = { deviceId: string };
+const DASHBOARD_RANGE: RangeKey = "1h";
 
 export function GasStatusCard({ deviceId }: Props) {
-  const g = useGasStatus(deviceId);
+  const g = useGasStatus(deviceId, DASHBOARD_RANGE);
   const now = useClock();
   const r = g.reading;
   const m = r && STATUS_META[r.status];
@@ -53,7 +55,7 @@ export function GasStatusCard({ deviceId }: Props) {
 }
 
 export function GasLevelCard({ deviceId }: Props) {
-  const g = useGasStatus(deviceId);
+  const g = useGasStatus(deviceId, DASHBOARD_RANGE);
   const r = g.reading;
   const down = (r?.deltaPct ?? 0) < 0;
   return (
@@ -89,7 +91,7 @@ export function GasLevelCard({ deviceId }: Props) {
 }
 
 export function DeviceStatusCard({ deviceId }: Props) {
-  const g = useGasStatus(deviceId);
+  const g = useGasStatus(deviceId, DASHBOARD_RANGE);
   const now = useClock();
   const d = g.device;
   const online = !!d?.online;
@@ -123,7 +125,7 @@ export function DeviceStatusCard({ deviceId }: Props) {
 }
 
 export function ActiveAlarmCard({ deviceId }: Props) {
-  const g = useGasStatus(deviceId);
+  const g = useGasStatus(deviceId, DASHBOARD_RANGE);
   const s = g.reading?.status;
   const active = s === "WARNING" || s === "DANGER" ? 1 : 0;
   return (

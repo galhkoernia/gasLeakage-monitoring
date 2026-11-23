@@ -10,13 +10,13 @@ export const LoadingState = ({ label = "Loading…" }: { label?: string }) => (
   </div>
 );
 
-export const ErrorState = ({ onRetry }: { onRetry?: () => void }) => (
+export const ErrorState = ({ onRetry, message = "Data could not be loaded." }: { onRetry?: () => void; message?: string }) => (
   <div
     role="alert"
     className="flex flex-col items-center gap-2 py-8 text-center text-slate-600"
   >
     <AlertCircle className="size-5 text-red-600" aria-hidden />
-    <p>Data could not be loaded.</p>
+    <p>{message}</p>
     {onRetry && (
       <button
         type="button"
@@ -45,6 +45,8 @@ interface BoundaryProps {
   isError: boolean;
   isEmpty?: boolean;
   emptyMessage?: string;
+  loadingMessage?: string;
+  errorMessage?: string;
   onRetry?: () => void;
   children: ReactNode;
 }
@@ -53,11 +55,13 @@ export function StateBoundary({
   isError,
   isEmpty,
   emptyMessage,
+  loadingMessage,
+  errorMessage,
   onRetry,
   children,
 }: BoundaryProps) {
-  if (isLoading) return <LoadingState />;
-  if (isError) return <ErrorState onRetry={onRetry} />;
+  if (isLoading) return <LoadingState label={loadingMessage} />;
+  if (isError) return <ErrorState onRetry={onRetry} message={errorMessage} />;
   if (isEmpty) return <EmptyState message={emptyMessage} />;
   return <>{children}</>;
 }

@@ -8,7 +8,7 @@ import { useSettings } from "../lib/settings";
 import type { RangeKey } from "../types";
 import { DEFAULT_DEVICE_ID } from "../utils/constants";
 import { fmtNumber, fmtTime } from "../utils/format";
-import { resolveStatus } from "../utils/status";
+import { resolveTelemetryStatus } from "../utils/status";
 import { StatusBadge } from "../components/ui/StatusBadge";
 import { downloadTelemetryCsv } from "../lib/api";
 
@@ -65,6 +65,9 @@ export function TelemetryPage() {
         isLoading={q.isLoading}
         isError={q.isError}
         isEmpty={!pts.length}
+        loadingMessage="Loading telemetry..."
+        errorMessage="Failed to load telemetry"
+        emptyMessage="No telemetry data available"
         onRetry={() => void q.refetch()}
       >
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -111,13 +114,7 @@ export function TelemetryPage() {
                       </td>
                       <td className="py-2 pl-6">
                         <StatusBadge
-                          status={
-                            p.gasStatus === 1
-                              ? "DANGER"
-                              : p.gasStatus === 0
-                                ? "NORMAL"
-                                : resolveStatus(p.value, settings, online)
-                          }
+                          status={resolveTelemetryStatus(p, settings, online)}
                         />
                       </td>
                     </tr>

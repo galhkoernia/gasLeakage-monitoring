@@ -1,4 +1,4 @@
-export type GasStatus = "NORMAL" | "WARNING" | "DANGER" | "OFFLINE";
+export type GasStatus = "NORMAL" | "WARNING" | "DANGER" | "OFFLINE" | "UNKNOWN";
 export type RangeKey = "5m" | "15m" | "1h" | "6h" | "24h";
 
 export interface Device {

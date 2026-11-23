@@ -23,6 +23,9 @@ export function TelemetryPanel({ deviceId }: { deviceId: string }) {
         isLoading={q.isLoading}
         isError={q.isError}
         isEmpty={!q.data?.length}
+        loadingMessage="Loading telemetry..."
+        errorMessage="Failed to load telemetry"
+        emptyMessage="No telemetry data available"
         onRetry={() => void q.refetch()}
       >
         <TelemetryChart

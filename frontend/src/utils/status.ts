@@ -1,4 +1,4 @@
-import type { GasStatus, Settings } from "../types";
+import type { GasStatus, Settings, TelemetryPoint } from "../types";
 
 export const STATUS_META: Record<
   GasStatus,
@@ -32,6 +32,13 @@ export const STATUS_META: Record<
     dot: "bg-slate-400",
     description: "Device is not reporting",
   },
+  UNKNOWN: {
+    label: "Unknown",
+    text: "text-slate-600",
+    bg: "bg-slate-100",
+    dot: "bg-slate-400",
+    description: "Gas alarm state is not available",
+  },
 };
 
 export function resolveStatus(
@@ -45,4 +52,16 @@ export function resolveStatus(
   if (value >= s.danger) return "DANGER";
   if (value >= s.warning) return "WARNING";
   return "NORMAL";
+}
+
+/** Prefer the device's explicit MQ-2 D0 alarm state when supplied. */
+export function resolveTelemetryStatus(
+  point: TelemetryPoint,
+  _settings: Pick<Settings, "warning" | "danger">,
+  online = true,
+): GasStatus {
+  if (!online) return "OFFLINE";
+  if (point.gasStatus === 1) return "DANGER";
+  if (point.gasStatus === 0) return "NORMAL";
+  return "UNKNOWN";
 }

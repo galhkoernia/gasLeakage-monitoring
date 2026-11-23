@@ -21,10 +21,12 @@ export function DeviceInfoCard({
   const d = q.data;
   const rows: Array<[string, React.ReactNode]> = d
     ? [
+        ["Device ID", d.id || "N/A"],
+        ["Device name", d.name || "N/A"],
         ["Connection", <Presence ok={d.online} on="Online" off="Offline" />],
         [
           "Wi-Fi",
-          d.wifiConnected === undefined ? "Unavailable" : (
+          d.wifiConnected === undefined ? "N/A" : (
             <Presence
               ok={d.wifiConnected}
               on={`Connected${d.rssi === undefined ? "" : ` (${d.rssi} dBm)`}`}
@@ -33,7 +35,7 @@ export function DeviceInfoCard({
           ),
         ],
         ["Uptime", d.online && d.bootedAt ? fmtDuration(now - d.bootedAt) : "—"],
-        ["Sampling Interval", d.samplingMs === undefined ? "Unavailable" : `${fmtNumber(d.samplingMs)} ms`],
+        ["Sampling Interval", d.samplingMs === undefined ? "N/A" : `${fmtNumber(d.samplingMs)} ms`],
       ]
     : [];
   return (
