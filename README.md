@@ -296,7 +296,7 @@ VITE_API_BASE_URL=http://localhost:8000
 For a backend running on another machine in the same LAN:
 
 ```env
-VITE_API_BASE_URL=http://192.168.1.10:8000
+VITE_API_BASE_URL=http://IP_DEVICE:8000
 ```
 
 Use the actual LAN address of the backend machine.
