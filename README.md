@@ -34,6 +34,14 @@ The system is designed around two independent operational paths:
 
 2. **Monitoring Path** — ESP32 telemetry is transmitted through HTTP/JSON to a local FastAPI backend and visualized through a React-based web dashboard.
 
+
+## Preview System
+
+<p align="center">
+  <img src="docs/system-gasmonitor.png" alt="GasMonitor System Preview" width="100%">
+</p>
+
+
 The local hardware alarm remains independent from the web application. This ensures that the primary alarm mechanism does not depend on network connectivity or dashboard availability.
 
 The current development phase focuses on integrating the ESP32 telemetry flow with a local FastAPI backend and monitoring dashboard.
