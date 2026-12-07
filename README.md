@@ -296,7 +296,7 @@ VITE_API_BASE_URL=http://localhost:8000
 For a backend running on another machine in the same LAN:
 
 ```env
-VITE_API_BASE_URL=http://192.168.1.10:8000
+VITE_API_BASE_URL=http://IP_DEVICE:8000
 ```
 
 Use the actual LAN address of the backend machine.
@@ -383,8 +383,43 @@ Read the following documents before making architectural changes:
 
 `PROJECT-LOCK.md` has the highest authority over project scope and technical decisions.
 
+---
+
+## Project Team Group 10
+
+| Name | Student ID | Role |
+|---|---|---|
+| Setyawati | 23030224115 | Project Coordinator |
+| Galuh Kurnia Pratama | 23030224105 | Hardware & Software Development |
+| Radeva Chanika | 23030224018 | Data Processing |
+| Lucia Andini Natalia Cahyawati | 23030224080 | Literature Review |
+| Nadya Shafa Aulia Eka P.A | 23030224073 | Documentation |
+
+## A Note for Later
+
+GasMonitor may be one of the final projects developed during our undergraduate study in Physics.
+
+What started as a project around sensors and gas detection gradually became an exercise in connecting different parts of engineering: physics, electronics, embedded systems, data, backend services, and software interfaces.
+
+Perhaps that is what makes this project meaningful.
+
+It is not simply about building a system that detects gas. It is also a small record of how our understanding moved beyond the laboratory bench and into a complete working system.
+
+If this does become one of the last projects of our undergraduate journey, then GasMonitor will remain as a reminder that physics can be more than equations and experiments. It can become something that is measured, processed, communicated, and eventually turned into a system that works.
+
+Whatever comes after this project, this one marks a particular point in the journey:
+
+**from studying physics, to building with it.**
+
 ## Developed by
 
 **Galuh Kurnia Pratama**
 
-Physics student focused on embedded systems, instrumentation, software engineering, and technical research.
+Physics Student · Instrumentation · Software Engineering Enthusiast
+
+Building practical systems through the integration of **physics, electronics, software, and engineering**.
+
+---
+
+© 2026 Galuh Kurnia Pratama. All rights reserved.
+
