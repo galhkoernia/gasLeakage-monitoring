@@ -385,7 +385,7 @@ Read the following documents before making architectural changes:
 
 ---
 
-## Project Team
+## Project Team Group 10
 
 | Name | Student ID | Role |
 |---|---|---|
